@@ -143,18 +143,29 @@ async function extract(cwd, branch) {
   return recs;
 }
 
+// CI: 워크플로가 nd-market 조직의 보관되지 않은 레포 중 REPOS·EXCLUDED_REPOS 밖의 것을 REPO_BASE/.extra.json 에 적는다.
+// 대시보드도 업무 보고(report/collect.mjs)와 같은 목록을 집계한다. 표기는 report/repo-labels.cjs. 로컬은 REPOS 만 본다.
+function extraRepos() {
+  if (!CI_MODE) return [];
+  const extraFile = path.join(BASE, '.extra.json');
+  if (!fs.existsSync(extraFile)) return [];
+  const { labelOf } = require('./report/repo-labels.cjs');
+  return JSON.parse(fs.readFileSync(extraFile, 'utf8')).map((name) => [name, name, null, ...labelOf(name)]);
+}
+
 async function harvest({ fetch = false } = {}) {
   const data = {};
-  await Promise.all(REPOS.map(async ([repo, rel, _cfgBranch, product, layer, cat]) => {
+  const targets = [...REPOS, ...extraRepos()];
+  await Promise.all(targets.map(async ([repo, rel, _cfgBranch, product, layer, cat]) => {
     const cwd = CI_MODE ? path.join(BASE, repo) : path.join(BASE, rel); // CI는 REPO_BASE/<key>
     const branch = await pickBranch(cwd);            // main 우선, 없으면 master
     if (!branch) { data[repo] = { branch: '(none)', product, layer, cat, records: [] }; return; }
     if (fetch) await git(['fetch', '--quiet', 'origin', branch], cwd);
     data[repo] = { branch, product, layer, cat, records: await extract(cwd, 'origin/' + branch) };
   }));
-  // REPOS 정의 순서 보존
+  // REPOS 정의 순서 보존(자동 발견분은 그 뒤)
   const ordered = {};
-  for (const [repo] of REPOS) if (data[repo]) ordered[repo] = data[repo];
+  for (const [repo] of targets) if (data[repo]) ordered[repo] = data[repo];
   return ordered;
 }
 
