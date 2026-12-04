@@ -43,7 +43,7 @@ npm run build:fetch    # git fetch 후 최신으로 생성
 - 라인 지표는 네이티브/nextjs 생성물·lockfile 영향 있음.
 
 ## 레포 추가
-- **자동(CI)**: 배포·업무 보고 워크플로가 nd-market 조직의 보관되지 않은 레포를 모두 받아 집계한다. `REPOS`에 없는 새 레포는 따로 손대지 않아도 다음 배포부터 대시보드에 나온다. 표기(제품·레이어·카테고리)는 `report/repo-labels.cjs` — 모르는 레포는 `기타`, 이름이 `-ai-harness`·`-gitops`·`-manifests`·`-docs`로 끝나면 `문서/공통`(대시보드 기본 선택에서 빠짐). 집계에서 빼려면 `harvest.js`의 `EXCLUDED_REPOS`에 넣는다.
+- **자동(CI)**: 배포·업무 보고 워크플로가 nd-market 조직의 보관되지 않은 레포를 모두 받아 집계한다. `REPOS`에 없는 새 레포는 따로 손대지 않아도 다음 배포부터 대시보드에 나온다. 표기(제품·레이어·카테고리)는 `report/repo-labels.cjs` — 모르는 레포는 `기타`, 이름이 `-ai-harness`·`-gitops`·`-manifests`·`-docs`로 끝나면 `문서/공통`, 외부 코드는 `외부 코드`(둘 다 대시보드 기본 선택에서 빠짐). 집계에서 빼려면 `harvest.js`의 `EXCLUDED_REPOS`에 넣는다.
 - **수동(로컬 포함)**: `harvest.js`의 `REPOS` 배열에 `[이름, 상대경로, 브랜치, 제품, 레이어, 카테고리]` 한 줄 추가 → 서버 새로고침이면 반영. 로컬 실행은 `REPOS`만 본다.
 작성자 통합/봇은 `EMAIL_MAP` 참조.
 

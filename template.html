@@ -205,7 +205,7 @@ const PRODUCT_COLOR={"남도마켓":"#5b9dff","복지몰":"#4ade80"};
 products.forEach((p,i)=>{if(!PRODUCT_COLOR[p])PRODUCT_COLOR[p]=PALETTE[(i+2)%PALETTE.length];});
 const cats=[...new Set(REPOS.map(r=>DATA[r].cat))];
 const catColor={};cats.forEach((c,i)=>catColor[c]=PALETTE[i%PALETTE.length]);
-const state={tab:"people",metric:"churn",group:"repo",chart:"line",from:null,to:null,noBot:true,onlyDev:true,sel:new Set(REPOS.filter(r=>DATA[r].cat!=='문서/공통')),showAllRanks:false};
+const state={tab:"people",metric:"churn",group:"repo",chart:"line",from:null,to:null,noBot:true,onlyDev:true,sel:new Set(REPOS.filter(r=>!['문서/공통','외부 코드'].includes(DATA[r].cat))),showAllRanks:false};
 const RANK_TOP=3; // 기본 노출 순위 (그 이후는 '상세 보기')
 const GROWTH_MAX=12,GROWTH_TOP=5; // 성장 그래프: 최대 개월 수, 기본 선택 인원(기간 합계 상위)
 const TEAM_MAX=24; // 개발팀 전체 월별 추이: 최대 개월 수(2년)
