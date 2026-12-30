@@ -10,7 +10,7 @@ const CI_MODE = !!process.env.REPO_BASE;
 const MIN_MONTH = '2024-09'; // 최근 24개월(2년)치 (2024-09 ~)
 // 현재 개발팀(정규화된 표시 이름 기준). 이 밖의 사람은 nonDev 플래그로 내보내고, 리포트의 '개발자만' 토글로 숨김/표시한다.
 // 업무 보고(report/collect.mjs)도 같은 목록을 쓴다. 팀원이 바뀌면 여기만 고친다.
-const DEV_AUTHORS = new Set(['seominsu (서민수)', 'hunter (장현)', 'Jeff (김용휘)', '호프', '장서윤']);
+const DEV_AUTHORS = new Set(['seominsu (서민수)', 'hunter (장현)', 'Jeff (김용휘)', '호프', '장서윤', 'Chloe']);
 // 라인 지표(추가/삭제/churn/파일)에서 제외할 자동생성·벤더 파일. 커밋 수엔 영향 없음.
 const EXCLUDE_FILE = /(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|composer\.lock|Podfile\.lock|Gemfile\.lock|go\.sum)$|(^|\/)(dist|build|\.next|out|\.output|node_modules|vendor)\/|\.min\.(js|css)$|\.(map|snap|svg|lock|xcstrings|strings|pbxproj|md|mdx|markdown|rst|adoc)$|operator\.ya?ml$|(^|\/)search-index\.js$|(^|\/)lang-strings\.xml$/i;
 
